@@ -1,0 +1,10 @@
+---
+import ImageConverter from "../../components/image-tools/ImageConverter.astro";
+import ToolTitle from "../../components/shared/ToolTitle.astro";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="JPG to PNG Converter Online Free - Convert JPEG Images to PNG | Kenosis" description="Convert JPG and JPEG images to PNG online for free. Fast, secure and browser-based image conversion with no uploads or software installation required.">
+	<ToolTitle title="JPG to PNG Converter" />
+	<ImageConverter acceptImage=".jpg,image/jpg" targetImage="image/png" />
+</Layout>

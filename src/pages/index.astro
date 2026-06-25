@@ -1,0 +1,29 @@
+---
+import ToolList from "../components/shared/ToolList.astro";
+import { developerToolLinks, imageToolLinks, pdfToolLinks, textToolLinks } from "../data/tool-links";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Free Online Tools for Images, PDF, Text & Developers | Kenosis" description="Free online tools for image conversion, PDF processing, JSON formatting, JWT decoding, text utilities, URL encoding and more. Fast, secure and browser-based.">
+	<div class="container">
+		<ToolList title="Image" items={imageToolLinks} />
+		<div class="tool-list-divider"></div>
+		<ToolList title="Developer" items={developerToolLinks} />
+		<div class="tool-list-divider"></div>
+		<ToolList title="PDF" items={pdfToolLinks} />
+		<div class="tool-list-divider"></div>
+		<ToolList title="Text" items={textToolLinks} />
+	</div>
+</Layout>
+
+<style>
+	.container {
+		padding: 8px;
+		width: 100%;
+		overflow: auto;
+	}
+
+	.tool-list-divider {
+		margin-bottom: 16px;
+	}
+</style>

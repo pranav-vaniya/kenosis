@@ -1,0 +1,68 @@
+---
+import { GithubRepoLink } from "../../data/utilities";
+import { SiteUrlBase } from "../../data/utilities";
+
+const pathname = Astro.url.pathname;
+
+const isActive = (href: string) => {
+	const fullPath = `${SiteUrlBase}${href}`;
+
+	if (href === "/") return pathname === SiteUrlBase || pathname === fullPath;
+
+	return pathname.startsWith(fullPath);
+};
+---
+
+<div class="navbar">
+	<a class={`nav-link ${isActive("/") ? "nav-link-active" : ""}`} href={SiteUrlBase} title="Home">
+		<span class="material-symbols-rounded">home</span>
+	</a>
+	<a class={`nav-link ${isActive("/image-tools") ? "nav-link-active" : ""}`} href={SiteUrlBase + "/image-tools"} title="Image">
+		<span class="material-symbols-rounded">image</span>
+	</a>
+	<a class={`nav-link ${isActive("/developer-tools") ? "nav-link-active" : ""}`} href={SiteUrlBase + "/developer-tools"} title="Developer">
+		<span class="material-symbols-rounded">code</span>
+	</a>
+	<a class={`nav-link ${isActive("/pdf-tools") ? "nav-link-active" : ""}`} href={SiteUrlBase + "/pdf-tools"} title="PDF">
+		<span class="material-symbols-rounded">picture_as_pdf</span>
+	</a>
+	<a class={`nav-link ${isActive("/text-tools") ? "nav-link-active" : ""}`} href={SiteUrlBase + "/text-tools"} title="Text">
+		<span class="material-symbols-rounded">text_format</span>
+	</a>
+	<div class="flex-1"></div>
+	<a class="nav-link" href={GithubRepoLink} target="_blank">
+		<span class="material-symbols-rounded">commit</span>
+	</a>
+</div>
+
+<style>
+	.navbar {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		background-color: white;
+		border-radius: 4px;
+		padding: 6px;
+		height: 100%;
+	}
+
+	.nav-link {
+		padding: 4px;
+		background-color: transparent;
+		text-decoration: none;
+		color: black;
+		border-radius: 4px;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		cursor: pointer;
+	}
+
+	.nav-link:hover {
+		background-color: #d3d3d3;
+	}
+
+	.nav-link-active {
+		background-color: #e3e3e3;
+	}
+</style>

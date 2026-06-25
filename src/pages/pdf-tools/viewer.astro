@@ -1,0 +1,82 @@
+---
+import ToolTitle from "../../components/shared/ToolTitle.astro";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="PDF Viewer Online Free - Open and View PDF Files in Browser | Kenosis" description="View PDF files online for free. Open, read and preview PDF documents directly in your browser without installing software or uploading files.">
+	<ToolTitle title="PDF Viewer" />
+
+	<div id="dropZone" class="drop-zone">
+		<p>Drop pdf here or click to select</p>
+		<input type="file" id="pdfInput" accept=".pdf" hidden />
+	</div>
+
+	<iframe class="pdf-viewer" id="pdfViewer"></iframe>
+</Layout>
+
+<style>
+	.drop-zone {
+		width: 100%;
+		padding: 32px;
+		border: 2px dashed #c3c3c3;
+		border-radius: 8px;
+		text-align: center;
+		cursor: pointer;
+		min-height: 120px;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 16px;
+		background-color: #f3f3f3;
+	}
+
+	.drop-zone.dragover {
+		border-color: #007bff;
+		background-color: #f0f8ff;
+	}
+
+	.pdf-viewer {
+		width: 100%;
+		height: 100%;
+		border: none;
+	}
+</style>
+
+<script>
+	const dropZone = document.getElementById("dropZone");
+	const pdfInput = document.getElementById("pdfInput") as HTMLInputElement;
+	const pdfViewer = document.getElementById("pdfViewer") as HTMLIFrameElement;
+
+	dropZone?.addEventListener("click", () => {
+		pdfInput?.click();
+	});
+
+	dropZone?.addEventListener("dragover", (e) => {
+		e.preventDefault();
+		dropZone.classList.add("dragover");
+	});
+
+	dropZone?.addEventListener("dragleave", () => {
+		dropZone.classList.remove("dragover");
+	});
+
+	dropZone?.addEventListener("drop", (e) => {
+		e.preventDefault();
+		dropZone.classList.remove("dragover");
+		if (e.dataTransfer?.files) handleFiles(e.dataTransfer?.files);
+	});
+
+	pdfInput?.addEventListener("change", () => {
+		if (pdfInput.files) handleFiles(pdfInput.files);
+	});
+
+	async function handleFiles(files: FileList) {
+		const file = files[0];
+
+		if (!file) return;
+
+		const url = URL.createObjectURL(file);
+		pdfViewer.src = url;
+	}
+</script>

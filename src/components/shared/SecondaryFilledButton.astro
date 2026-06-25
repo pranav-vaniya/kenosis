@@ -1,0 +1,19 @@
+---
+interface Props {
+	label?: string;
+	id: string;
+}
+
+const { label, id } = Astro.props;
+---
+
+<button type="button" class="secondary-filled-button" id={id}>{label}</button>
+
+<style>
+	.secondary-filled-button {
+		padding: 4px 8px;
+		border-color: #d3d3d3;
+		border-radius: 4px;
+		background-color: #f3f3f3;
+	}
+</style>

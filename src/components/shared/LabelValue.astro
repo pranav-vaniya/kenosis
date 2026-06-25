@@ -1,0 +1,106 @@
+---
+interface Props {
+	label?: string;
+	value?: string;
+	id: string;
+	fullWidth?: boolean;
+	copyButton?: boolean;
+	copyButtonPosition?: "left" | "right";
+}
+
+const { label, value, id, fullWidth, copyButton, copyButtonPosition = "right" } = Astro.props;
+---
+
+<div class="container" style={fullWidth ? "flex: 1" : ""}>
+	{
+		copyButton && copyButtonPosition === "left" && (
+			<div class="action-container">
+				<button type="button" id={"copyButton" + id} class="action-button" title="Copy">
+					<span class="material-symbols-rounded">content_copy</span>
+				</button>
+			</div>
+		)
+	}
+	<div class="content-container">
+		<span class="label">{label}</span>
+		<span id={id} class="value">{value}</span>
+	</div>
+	{
+		copyButton && copyButtonPosition === "right" && (
+			<div class="action-container">
+				<button type="button" id={"copyButton" + id} class="action-button" title="Copy">
+					<span class="material-symbols-rounded">content_copy</span>
+				</button>
+			</div>
+		)
+	}
+</div>
+
+<style>
+	.container {
+		display: flex;
+		flex-direction: row;
+		gap: 8px;
+		background-color: white;
+		padding: 4px 12px;
+		border-radius: 4px;
+		align-items: center;
+	}
+
+	.content-container {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.label {
+		font-weight: lighter;
+		font-size: small;
+	}
+
+	.value {
+		font-size: large;
+	}
+
+	.action-button {
+		background-color: transparent;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		border: none;
+		cursor: pointer;
+		border-radius: 4px;
+		padding: 4px;
+	}
+
+	.action-button span {
+		font-size: medium;
+	}
+
+	.action-button:hover {
+		background-color: #d3d3d3;
+	}
+</style>
+
+<script define:vars={{ id }}>
+	const valueElement = document.getElementById(id);
+	const copyButton = document.getElementById(`copyButton${id}`);
+
+	copyButton?.addEventListener("click", async () => {
+		try {
+			await navigator.clipboard.writeText(valueElement?.textContent?.trim() ?? "");
+			const icon = copyButton.querySelector("span");
+
+			if (icon) {
+				const original = icon.textContent;
+				icon.textContent = "check";
+
+				setTimeout(() => {
+					icon.textContent = original;
+				}, 1000);
+			}
+		} catch {
+			alert("Failed to copy");
+		}
+	});
+</script>

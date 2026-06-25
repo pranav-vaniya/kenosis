@@ -1,0 +1,196 @@
+---
+interface Props {
+	acceptImage: string;
+	targetImage: string;
+}
+
+const { acceptImage, targetImage } = Astro.props;
+---
+
+<div id="dropZone" class="drop-zone" data-target-image={targetImage}>
+	<p>Drop images here or click to select</p>
+	<input type="file" id="imageInput" accept={acceptImage} multiple hidden />
+</div>
+
+<div class="output-list" id="outputList"></div>
+
+<style>
+	.drop-zone {
+		width: 100%;
+		padding: 32px;
+		border: 2px dashed #c3c3c3;
+		border-radius: 8px;
+		text-align: center;
+		cursor: pointer;
+		min-height: 250px;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 16px;
+		background-color: #f3f3f3;
+	}
+
+	.drop-zone.dragover {
+		border-color: #007bff;
+		background-color: #f0f8ff;
+	}
+
+	.output-list {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+</style>
+
+<style is:global>
+	.output-list span {
+		padding: 2px 6px;
+		border-top-right-radius: 4px;
+		border-bottom-right-radius: 4px;
+	}
+
+	.image-convertion-started {
+		border-left: 3px solid #64748b;
+		background: #eff6ff;
+	}
+
+	.image-conversion-failed {
+		border-left: 3px solid #dc2626;
+		background: #fef2f2;
+	}
+
+	.image-conversion-successful {
+		border-left: 3px solid #16a34a;
+		background: #f0fdf4;
+	}
+
+	.image-conversion-not-supported {
+		border-left: 3px solid #ca8a04;
+		background: #fffbeb;
+	}
+</style>
+
+<script>
+	const dropZone = document.getElementById("dropZone");
+	const imageInput = document.getElementById("imageInput") as HTMLInputElement;
+	const outputList = document.getElementById("outputList");
+	const targetImage = dropZone?.getAttribute("data-target-image") ?? "image/png";
+	const acceptedTypes = imageInput.accept.split(",").map((type) => type.trim().toLowerCase());
+
+	dropZone?.addEventListener("click", () => {
+		imageInput?.click();
+	});
+
+	dropZone?.addEventListener("dragover", (e) => {
+		e.preventDefault();
+		dropZone.classList.add("dragover");
+	});
+
+	dropZone?.addEventListener("dragleave", () => {
+		dropZone.classList.remove("dragover");
+	});
+
+	dropZone?.addEventListener("drop", (e) => {
+		e.preventDefault();
+		dropZone.classList.remove("dragover");
+		if (e.dataTransfer?.files) handleFiles(e.dataTransfer?.files);
+	});
+
+	imageInput?.addEventListener("change", () => {
+		if (imageInput.files) handleFiles(imageInput.files);
+	});
+
+	async function handleFiles(files: FileList) {
+		if (!files || !outputList) return;
+
+		outputList.innerHTML = "";
+
+		for (const file of [...files]) {
+			if (!isAcceptedFile(file)) {
+				const span = document.createElement("span");
+				setStatus(span, "not-supported");
+				span.textContent = `${file.name} is not a supported file type`;
+				outputList.appendChild(span);
+				continue;
+			}
+
+			const span = document.createElement("span");
+			span.textContent = `Converting ${file.name}...`;
+			setStatus(span, "started");
+			outputList.appendChild(span);
+
+			try {
+				const convertedBlob = await convertImage(file, targetImage);
+				const extension = targetImage.split("/")[1] === "jpeg" ? "jpg" : targetImage.split("/")[1];
+				const convertedFile = new File([convertedBlob], `${file.name.replace(/\.[^.]+$/, "")}.${extension}`, { type: targetImage });
+				const url = URL.createObjectURL(convertedFile);
+				const a = document.createElement("a");
+				a.href = url;
+				a.download = convertedFile.name;
+				a.click();
+				URL.revokeObjectURL(url);
+				setStatus(span, "successful");
+				span.textContent = `Successfully converted ${file.name}`;
+			} catch {
+				setStatus(span, "failed");
+				span.textContent = `Failed converting ${file.name}`;
+			}
+		}
+	}
+
+	async function convertImage(file: File, targetMimeType: string): Promise<Blob> {
+		return new Promise((resolve, reject) => {
+			const img = new Image();
+
+			img.onload = () => {
+				const canvas = document.createElement("canvas");
+				canvas.width = img.width;
+				canvas.height = img.height;
+
+				const ctx = canvas.getContext("2d");
+				if (!ctx) {
+					reject(new Error("Failed to create canvas context"));
+					return;
+				}
+
+				if (targetMimeType === "image/jpeg") {
+					ctx.fillStyle = "#fff";
+					ctx.fillRect(0, 0, canvas.width, canvas.height);
+				}
+
+				ctx.drawImage(img, 0, 0);
+
+				canvas.toBlob(
+					(blob) => {
+						if (!blob) {
+							reject(new Error("Conversion failed"));
+							return;
+						}
+
+						resolve(blob);
+					},
+					targetMimeType,
+					0.92,
+				);
+			};
+
+			img.onerror = () => reject(new Error("Failed to load image"));
+			img.src = URL.createObjectURL(file);
+		});
+	}
+
+	function isAcceptedFile(file: File) {
+		const fileName = file.name.toLowerCase();
+
+		return acceptedTypes.some((accepted) => {
+			if (accepted.startsWith(".")) return fileName.endsWith(accepted);
+			return file.type.toLowerCase() === accepted;
+		});
+	}
+
+	function setStatus(element: HTMLElement, status: "started" | "successful" | "failed" | "not-supported") {
+		element.classList.remove("image-conversion-started", "image-conversion-successful", "image-conversion-failed", "image-conversion-not-supported");
+		element.classList.add(`image-conversion-${status}`);
+	}
+</script>

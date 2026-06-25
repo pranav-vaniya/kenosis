@@ -1,0 +1,164 @@
+---
+import ToolTitle from "../../components/shared/ToolTitle.astro";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="URL Encoder & Decoder Online Free - Encode and Decode URLs Instantly | Kenosis" description="Encode and decode URLs online for free. Convert special characters to URL-safe format, decode encoded URLs and troubleshoot web links directly in your browser.">
+	<div class="container">
+		<div class="section">
+			<ToolTitle title="Encode" />
+			<div class="content-container">
+				<button type="button" class="action-button" id="encodeUrlPasteButton">
+					<span class="material-symbols-rounded">content_paste</span>
+				</button>
+				<input type="text" class="input-text-box" placeholder="URL" id="encodeUrlInput" />
+			</div>
+			<div class="content-container">
+				<button type="button" class="action-button" id="encodeUrlCopyButton">
+					<span class="material-symbols-rounded">content_copy</span>
+				</button>
+				<span class="output-span" id="encodeUrlOutput"></span>
+			</div>
+		</div>
+
+		<div class="section">
+			<ToolTitle title="Decode" />
+			<div class="content-container">
+				<button type="button" class="action-button" id="decodeUrlPasteButton">
+					<span class="material-symbols-rounded">content_paste</span>
+				</button>
+				<input type="text" class="input-text-box" placeholder="URL" id="decodeUrlInput" />
+			</div>
+			<div class="content-container">
+				<button type="button" class="action-button" id="decodeUrlCopyButton">
+					<span class="material-symbols-rounded">content_copy</span>
+				</button>
+				<span class="output-span" id="decodeUrlOutput"></span>
+			</div>
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.container {
+		display: flex;
+		flex-direction: row;
+		gap: 8px;
+	}
+
+	.section {
+		background-color: white;
+		border-radius: 4px;
+		flex: 1;
+		padding: 8px 12px;
+	}
+
+	.input-text-box {
+		width: 100%;
+		font-size: medium;
+		border: none;
+		border-bottom: 2px solid #f3f3f3;
+		margin-bottom: 16px;
+		padding: 2px 4px;
+	}
+
+	.input-text-box:active,
+	.input-text-box:focus {
+		outline: none;
+		border-color: #c3c3c3;
+	}
+
+	.content-container {
+		display: flex;
+		flex-direction: row;
+		gap: 8px;
+		margin-bottom: 4px;
+		align-items: baseline;
+	}
+
+	.output-span {
+		flex: 1;
+		border-bottom: 2px solid #f3f3f3;
+	}
+
+	.action-button {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		background-color: transparent;
+		border: none;
+		padding: 4px;
+		border-radius: 4px;
+	}
+
+	.action-button:hover {
+		background-color: #c3c3c3;
+	}
+</style>
+
+<script>
+	const encodeUrlPasteButton = document.getElementById("encodeUrlPasteButton") as HTMLButtonElement;
+	const decodeUrlPasteButton = document.getElementById("decodeUrlPasteButton") as HTMLButtonElement;
+	const encodeUrlCopyButton = document.getElementById("encodeUrlCopyButton") as HTMLButtonElement;
+	const decodeUrlCopyButton = document.getElementById("decodeUrlCopyButton") as HTMLButtonElement;
+	const encodeUrlInput = document.getElementById("encodeUrlInput") as HTMLInputElement;
+	const decodeUrlInput = document.getElementById("decodeUrlInput") as HTMLInputElement;
+	const encodeUrlOutput = document.getElementById("encodeUrlOutput") as HTMLSpanElement;
+	const decodeUrlOutput = document.getElementById("decodeUrlOutput") as HTMLSpanElement;
+
+	function updateEncodeOutput() {
+		encodeUrlOutput.textContent = encodeURIComponent(encodeUrlInput.value);
+	}
+
+	function updateDecodeOutput() {
+		try {
+			decodeUrlOutput.textContent = decodeURIComponent(decodeUrlInput.value);
+		} catch {
+			decodeUrlOutput.textContent = "Invalid encoded URL";
+		}
+	}
+
+	encodeUrlInput.addEventListener("input", updateEncodeOutput);
+	decodeUrlInput.addEventListener("input", updateDecodeOutput);
+
+	encodeUrlPasteButton?.addEventListener("click", async () => {
+		try {
+			encodeUrlInput.value = await navigator.clipboard.readText();
+			updateEncodeOutput();
+		} catch (error) {
+			console.error(error);
+			alert("Unable to access clipboard");
+		}
+	});
+
+	decodeUrlPasteButton?.addEventListener("click", async () => {
+		try {
+			decodeUrlInput.value = await navigator.clipboard.readText();
+			updateDecodeOutput();
+		} catch (error) {
+			console.error(error);
+			alert("Unable to access clipboard");
+		}
+	});
+
+	encodeUrlCopyButton?.addEventListener("click", async () => {
+		try {
+			await navigator.clipboard.writeText(encodeUrlOutput.textContent ?? "");
+		} catch (error) {
+			console.error(error);
+			alert("Unable to copy to clipboard");
+		}
+	});
+
+	decodeUrlCopyButton?.addEventListener("click", async () => {
+		try {
+			await navigator.clipboard.writeText(decodeUrlOutput.textContent ?? "");
+		} catch (error) {
+			console.error(error);
+			alert("Unable to copy to clipboard");
+		}
+	});
+
+	updateEncodeOutput();
+	updateDecodeOutput();
+</script>

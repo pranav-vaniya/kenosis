@@ -1,0 +1,10 @@
+---
+import ImageConverter from "../../components/image-tools/ImageConverter.astro";
+import ToolTitle from "../../components/shared/ToolTitle.astro";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="WebP to PNG Converter Online Free - Convert WebP Images to PNG" description="Convert WebP images to PNG online for free. Preserve transparency and image quality while converting WebP files to PNG format directly in your browser.">
+	<ToolTitle title="WEBP to PNG Converter" />
+	<ImageConverter acceptImage=".webp,image/webp" targetImage="image/png" />
+</Layout>

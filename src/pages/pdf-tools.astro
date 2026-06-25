@@ -1,0 +1,23 @@
+---
+import ToolList from "../components/shared/ToolList.astro";
+import { pdfToolLinks } from "../data/tool-links";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Free Online PDF Tools - View, Merge, Split & Convert PDFs | Kenosis" description="Free online PDF tools for viewing, merging, splitting, converting and managing PDF files. Fast, secure and works entirely in your browser.">
+	<div class="container">
+		<ToolList title="PDF" items={pdfToolLinks} />
+	</div>
+</Layout>
+
+<style>
+	.container {
+		padding: 8px;
+		width: 100%;
+		overflow: auto;
+	}
+
+	.tool-list-divider {
+		margin-bottom: 16px;
+	}
+</style>

@@ -1,0 +1,23 @@
+---
+import ToolList from "../components/shared/ToolList.astro";
+import { textToolLinks } from "../data/tool-links";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Free Online Text Tools - Word Counter, Case Converter & More | Kenosis" description="Free online text tools for word counting, text formatting, case conversion, encoding, decoding and other text processing tasks. Fast and browser-based.">
+	<div class="container">
+		<ToolList title="Text" items={textToolLinks} />
+	</div>
+</Layout>
+
+<style>
+	.container {
+		padding: 8px;
+		width: 100%;
+		overflow: auto;
+	}
+
+	.tool-list-divider {
+		margin-bottom: 16px;
+	}
+</style>

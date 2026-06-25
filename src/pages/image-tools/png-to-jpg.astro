@@ -1,0 +1,10 @@
+---
+import ImageConverter from "../../components/image-tools/ImageConverter.astro";
+import ToolTitle from "../../components/shared/ToolTitle.astro";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="PNG to JPG Converter Online Free - Convert PNG Images to JPEG" description="Convert PNG images to JPG online for free. Quickly transform PNG files into JPEG format for smaller file sizes and better compatibility, directly in your browser.">
+	<ToolTitle title="PNG to JPG Converter" />
+	<ImageConverter acceptImage=".png,image/png" targetImage="image/jpg" />
+</Layout>

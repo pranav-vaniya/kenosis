@@ -1,0 +1,23 @@
+---
+import ToolList from "../components/shared/ToolList.astro";
+import { developerToolLinks } from "../data/tool-links";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Free Online Developer Tools - JSON Formatter, JWT Decoder & More | Kenosis" description="Free online developer tools for JSON formatting, JWT decoding, URL encoding, Base64 conversion and other programming utilities. Fast, secure and browser-based.">
+	<div class="container">
+		<ToolList title="Developer" items={developerToolLinks} />
+	</div>
+</Layout>
+
+<style>
+	.container {
+		padding: 8px;
+		width: 100%;
+		overflow: auto;
+	}
+
+	.tool-list-divider {
+		margin-bottom: 16px;
+	}
+</style>

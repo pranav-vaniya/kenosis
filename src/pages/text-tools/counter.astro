@@ -1,0 +1,121 @@
+---
+import LabelValue from "../../components/shared/LabelValue.astro";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Word Counter Online Free - Count Words, Characters, Sentences & Paragraphs" description="Count words, characters, sentences and paragraphs online for free. Instant text statistics for essays, articles, blogs, assignments and content writing.">
+	<div class="container">
+		<div class="textarea-container">
+			<textarea id="textInput" class="textarea" placeholder="Text here"></textarea>
+			<div class="action-container">
+				<button type="button" id="pasteButton" class="action-button" title="Paste">
+					<span class="material-symbols-rounded">content_paste</span>
+				</button>
+			</div>
+		</div>
+		<div class="output-container">
+			<LabelValue label="Characters" value="0" id="characterCount" fullWidth />
+			<LabelValue label="Words" value="0" id="wordCount" fullWidth />
+			<LabelValue label="Sentences" value="0" id="sentenceCount" fullWidth />
+			<LabelValue label="Paragraphs" value="0" id="paragraphCount" fullWidth />
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.textarea-container {
+		position: relative;
+	}
+
+	.textarea {
+		width: 100%;
+		height: 256px;
+		margin-bottom: 8px;
+		font-size: medium;
+		border: none;
+		border-radius: 4px;
+		resize: none;
+		padding: 4px 8px;
+	}
+
+	.textarea:focus,
+	.textarea:active {
+		outline: none;
+	}
+
+	.action-container {
+		display: flex;
+		flex-direction: row;
+		gap: 4px;
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		background-color: #d3d3d3;
+		border-radius: 4px;
+		padding: 4px;
+	}
+
+	.action-button {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 4px;
+		background-color: transparent;
+		border-radius: 4px;
+		border: none;
+	}
+
+	.action-button:hover {
+		background-color: #f3f3f3;
+	}
+
+	.action-button:active,
+	.action-button:focus {
+		outline: none;
+	}
+
+	.action-button span {
+		font-size: medium;
+	}
+
+	.output-container {
+		display: flex;
+		flex-direction: row;
+		gap: 8px;
+	}
+</style>
+
+<script>
+	const textInput = document.getElementById("textInput") as HTMLTextAreaElement;
+	const pasteButton = document.getElementById("pasteButton") as HTMLButtonElement;
+	const characterCount = document.getElementById("characterCount");
+	const wordCount = document.getElementById("wordCount");
+	const sentenceCount = document.getElementById("sentenceCount");
+	const paragraphCount = document.getElementById("paragraphCount");
+
+	function updateCounts() {
+		const text = textInput.value;
+		const characters = text.length;
+		const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+		const sentences = text.trim() ? (text.match(/[.!?]+(?=\s|$)/g)?.length ?? 0) : 0;
+		const paragraphs = text.trim() ? text.split(/\n\s*\n/).filter((paragraph) => paragraph.trim().length > 0).length : 0;
+
+		characterCount!.textContent = characters.toString();
+		wordCount!.textContent = words.toString();
+		sentenceCount!.textContent = sentences.toString();
+		paragraphCount!.textContent = paragraphs.toString();
+	}
+
+	textInput.addEventListener("input", updateCounts);
+
+	pasteButton.addEventListener("click", async () => {
+		try {
+			textInput.value = await navigator.clipboard.readText();
+			updateCounts();
+		} catch {
+			alert("Failed to read clipboard");
+		}
+	});
+
+	updateCounts();
+</script>

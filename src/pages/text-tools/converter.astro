@@ -1,0 +1,139 @@
+---
+import LabelValue from "../../components/shared/LabelValue.astro";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Case Converter Online Free - Uppercase, Lowercase, Title & Sentence Case" description="Convert text to uppercase, lowercase, title case, sentence case or reverse text online for free. Fast and easy text case conversion directly in your browser.">
+	<div class="container">
+		<div class="textarea-container">
+			<textarea id="textInput" class="textarea" placeholder="Text here"></textarea>
+			<div class="action-container">
+				<button type="button" id="pasteButton" class="action-button" title="Paste">
+					<span class="material-symbols-rounded">content_paste</span>
+				</button>
+			</div>
+		</div>
+		<div class="output-container">
+			<LabelValue label="Upper Case" value="-" id="upperCaseOutput" fullWidth copyButton copyButtonPosition="left" />
+			<LabelValue label="Lower Case" value="-" id="lowerCaseOutput" fullWidth copyButton copyButtonPosition="left" />
+			<LabelValue label="Title Case" value="-" id="titleCaseOutput" fullWidth copyButton copyButtonPosition="left" />
+			<LabelValue label="Sentence Case" value="-" id="sentenceCaseOutput" fullWidth copyButton copyButtonPosition="left" />
+			<LabelValue label="Reverse" value="-" id="reverseOutput" fullWidth copyButton copyButtonPosition="left" />
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.textarea-container {
+		position: relative;
+	}
+
+	.textarea {
+		width: 100%;
+		height: 256px;
+		margin-bottom: 8px;
+		font-size: medium;
+		border: none;
+		border-radius: 4px;
+		resize: none;
+		padding: 4px 8px;
+	}
+
+	.textarea:focus,
+	.textarea:active {
+		outline: none;
+	}
+
+	.action-container {
+		display: flex;
+		flex-direction: row;
+		gap: 4px;
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		background-color: #d3d3d3;
+		border-radius: 4px;
+		padding: 4px;
+	}
+
+	.action-button {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		padding: 4px;
+		background-color: transparent;
+		border-radius: 4px;
+		border: none;
+	}
+
+	.action-button:hover {
+		background-color: #f3f3f3;
+	}
+
+	.action-button:active,
+	.action-button:focus {
+		outline: none;
+	}
+
+	.action-button span {
+		font-size: medium;
+	}
+
+	.output-container {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+</style>
+
+<script>
+	const textInput = document.getElementById("textInput") as HTMLTextAreaElement;
+	const pasteButton = document.getElementById("pasteButton") as HTMLButtonElement;
+	const upperCaseOutput = document.getElementById("upperCaseOutput");
+	const lowerCaseOutput = document.getElementById("lowerCaseOutput");
+	const titleCaseOutput = document.getElementById("titleCaseOutput");
+	const sentenceCaseOutput = document.getElementById("sentenceCaseOutput");
+	const reverseOutput = document.getElementById("reverseOutput");
+
+	function toTitleCase(text: string): string {
+		return text.replace(/\w\S*/g, (word) => {
+			return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+		});
+	}
+
+	function toSentenceCase(text: string): string {
+		return text.toLowerCase().replace(/(^\s*[a-z]|[.!?]\s+[a-z])/g, (match) => match.toUpperCase());
+	}
+
+	function updateOutputs() {
+		const text = textInput.value;
+
+		if (!text.trim()) {
+			upperCaseOutput!.textContent = "-";
+			lowerCaseOutput!.textContent = "-";
+			titleCaseOutput!.textContent = "-";
+			sentenceCaseOutput!.textContent = "-";
+			reverseOutput!.textContent = "-";
+			return;
+		}
+
+		upperCaseOutput!.textContent = text.toUpperCase();
+		lowerCaseOutput!.textContent = text.toLowerCase();
+		titleCaseOutput!.textContent = toTitleCase(text);
+		sentenceCaseOutput!.textContent = toSentenceCase(text);
+		reverseOutput!.textContent = [...text].reverse().join("");
+	}
+
+	textInput.addEventListener("input", updateOutputs);
+
+	pasteButton.addEventListener("click", async () => {
+		try {
+			textInput.value = await navigator.clipboard.readText();
+			updateOutputs();
+		} catch {
+			alert("Failed to read clipboard");
+		}
+	});
+
+	updateOutputs();
+</script>

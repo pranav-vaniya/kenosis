@@ -1,0 +1,60 @@
+---
+import type { ToolLinkItem } from "../../data/tool-links";
+import { SiteUrlBase } from "../../data/utilities";
+
+interface Props {
+	title?: string;
+	items: ToolLinkItem[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section>
+	{title && <p class="title">{title}</p>}
+
+	<div class="links-container">
+		{
+			items.map((item) => (
+				<div class="link-item">
+					<a href={SiteUrlBase + item.url} class="link">
+						{item.label}
+					</a>
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.title {
+		font-size: larger;
+		margin-bottom: 8px;
+	}
+
+	.links-container {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 8px;
+		width: 100%;
+	}
+
+	.link-item {
+		background-color: white;
+		border-radius: 4px;
+		min-width: 0;
+	}
+
+	.link {
+		display: block;
+		width: 100%;
+		padding: 12px;
+		box-sizing: border-box;
+		text-decoration: none;
+		color: black;
+	}
+
+	.link-item:hover {
+		background-color: #f3f3f3;
+	}
+</style>

@@ -1,0 +1,23 @@
+---
+import ToolList from "../components/shared/ToolList.astro";
+import { imageToolLinks } from "../data/tool-links";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Free Online Image Tools - Convert, Compress & Edit Images | Kenosis" description="Free online image tools for converting, compressing, resizing and editing images. Process JPG, PNG, WebP and other formats directly in your browser.">
+	<div class="container">
+		<ToolList title="Image" items={imageToolLinks} />
+	</div>
+</Layout>
+
+<style>
+	.container {
+		padding: 8px;
+		width: 100%;
+		overflow: auto;
+	}
+
+	.tool-list-divider {
+		margin-bottom: 16px;
+	}
+</style>
